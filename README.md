@@ -1,42 +1,28 @@
-# Sistema de Bioanálise de Solo 🌱
+# 🌱 Sistema de Bioanálise de Solo
 
-Este repositório contém a aplicação web interativa **Sistema de Bioanálise de Solo**, construída utilizando Python e a biblioteca Streamlit. O sistema permite o carregamento, higienização, cruzamento geográfico e análise estatística de planilhas de atributos de solo.
+Aplicação web interativa desenvolvida em Python e Streamlit para higienização de dados edáficos, enriquecimento geográfico/climático, análise espacial, cálculo adaptativo de Níveis Críticos (NCs) e avaliação da qualidade do solo por meio de funções sigmoides.
 
-## Funcionalidades
-1. **Ajuste de Planilhas:** Padronização de textos e correção de vírgulas de dados exportados do Excel.
-2. **Adicionar Novas Informações:** Cruzamento de planilhas com a base oficial de municípios brasileiros via Código IBGE.
-3. **Mapa de Amostras:** Exploração geoespacial das amostras importadas.
-4. **Cálculo de NCs (Níveis Críticos):** Estabelecimento dinâmico de limiares estatísticos (Empíricos e Lognormais) para indicadores de solo.
-5. **Estruturação de Equações:** Ferramenta interativa de engenharia de fórmulas matemáticas, validada em tempo real.
-6. **Cálculo da Sigmoide:** Simuladores visuais interativos e processamento em lote da qualidade global dos indicadores.
+---
 
-## Como Executar o Projeto Localmente
+## 📋 Sumário
 
-**1. Clone o repositório:**
-```bash
-git clone <url-do-repositorio>
-cd <nome-da-pasta>
-```
+- [Visão Geral e Fluxo de Dados](#-visão-geral-e-fluxo-de-dados)
+- [Funcionalidades do Sistema](#-funcionalidades-do-sistema)
+- [Estrutura do Repositório](#-estrutura-do-repositório)
+- [Padrão das Planilhas de Entrada](#-padrão-das-planilhas-de-entrada)
+- [Execução Local](#-execução-local)
+- [Deploy e Configuração de Secrets](#-deploy-e-configuração-de-secrets)
 
-**2. Instale as dependências:**
-Crie um ambiente virtual (recomendado) e instale as bibliotecas necessárias:
-```bash
-pip install -r requirements.txt
-```
+---
 
-**3. Configure as variáveis de ambiente (Secrets):**
-Crie uma pasta `.streamlit` na raiz do projeto e dentro dela crie o arquivo `secrets.toml` copiando a estrutura do `secrets.exemplo.toml`:
-```bash
-mkdir .streamlit
-cp secrets.exemplo.toml .streamlit/secrets.toml
-```
-*Não se esqueça de preencher as suas senhas de acesso locais dentro do arquivo `secrets.toml`.*
+## 🔄 Visão Geral e Fluxo de Dados
 
-**4. Inicie a aplicação:**
-```bash
-streamlit run analise_solo.py
-```
+O sistema opera em um fluxo sequencial integrado via memória de sessão (`st.session_state`), permitindo que a planilha tratada em uma etapa avance automaticamente para as seguintes — embora cada módulo também aceite o upload direto de arquivos `.xlsx` independentes.
 
-## Configuração em Nuvem (Streamlit Community Cloud)
-Para publicar a aplicação, conecte este repositório à sua conta no Streamlit Cloud. 
-Na área administrativa do seu App no Streamlit Cloud, acesse **Settings > Secrets** e cole o conteúdo correspondente ao `secrets.exemplo.toml`, preenchendo o Token do GitHub e as senhas finais.
+```mermaid
+flowchart LR
+    A[1. Ajuste de Planilhas] --> B[2. Cruzamento IBGE / Clima]
+    B --> C[3. Mapa de Amostras]
+    B --> D[4. Cálculo de NCs]
+    D --> E[5. Equações de NC]
+    E --> F[6. Cálculo da Sigmoide]
